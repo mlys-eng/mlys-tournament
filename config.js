@@ -7,7 +7,7 @@ const CONFIG = {
   instagram: "",   // Instagram page link
 
   // Google Apps Script "Web app URL" (GUIDE.txt, Step 1)
-  formURL:   "",
+  formURL:   "https://script.google.com/macros/s/AKfycby9XQaURt5d9czB7meefVFnzC8FvOcVBQLxNPS53krckNcUATmdJ5zk29SLCuhZaho3MA/exec",
 
   registrationOpen: true,   // false aakkiyaal form close aakum
 
