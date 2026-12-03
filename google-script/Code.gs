@@ -1,69 +1,107 @@
-// MLYS registration back end (Google Apps Script) // MLYS രജിസ്ട്രേഷൻ ബാക്ക്-എൻഡ്
-// Ithu GitHub-il upload cheyyaruth. Google Sheet-nte Apps Script-il maathram paste cheyyuka. // GitHub-ൽ ഇടരുത്; Google Sheet-ന്റെ Apps Script-ൽ മാത്രം ഇടുക
-
-const WHATSAPP_GROUP = "https://chat.whatsapp.com/Lu3Y0mf62G09u4uvzFOdDq?s=sw&p=a&iam=2"; // WhatsApp group link // വാട്സാപ്പ് ഗ്രൂപ്പ് ലിങ്ക്
-const OPEN = true;           // false = registration close // false ആക്കിയാൽ രജിസ്ട്രേഷൻ അടയും
-const MAX_ENTRIES = 300;     // ithil kooduthal edukkilla // പരമാവധി എൻട്രികൾ
-const MAX_PER_MINUTE = 20;   // spam control // മിനിറ്റിൽ പരമാവധി റിക്വസ്റ്റുകൾ
+// ===== MLYS ELITE SERIES — GOOGLE APPS SCRIPT BACKEND =====
+// [EN] Clean WhatsApp group URL starting with https:// so app.js shows the join button
+// [ML] Join WhatsApp Group button varan https:// vechu thudangunna link maathram iduka
+const WHATSAPP_GROUP = "https://chat.whatsapp.com/Lu3Y0mf62G09u4uvzFOdDq?s=sw&p=a&iam=2";
 
 function doPost(e) {
-  const lock = LockService.getScriptLock();
   try {
-    lock.waitLock(20000); // Parallel entries clash cheyyathirikkan lock // ഒരേസമയം വരുന്ന എൻട്രികൾക്ക് ലോക്ക്
-    return handle((e && e.parameter) || {});
+    // [EN] Read form data from URLSearchParams (e.parameter) or JSON fallback
+    // [ML] Website-il ninnu varunna form data edukkunnu
+    let p = {};
+    if (e && e.parameter && Object.keys(e.parameter).length > 0) {
+      p = e.parameter;
+    } else if (e && e.postData && e.postData.contents) {
+      p = JSON.parse(e.postData.contents);
+    }
+
+    // [EN] Basic field validation
+    // [ML] Ella field-ukalum fill cheythittundo ennu check cheyyunnu
+    if (!p.name || !p.ign || !p.tag || !p.th || !p.phone) {
+      return jsonResponse({
+        ok: false,
+        message: "Please fill all required fields."
+      });
+    }
+
+    // [EN] Rate limiting: max 20 submissions per minute to prevent spam
+    // [ML] Spam thadayan 1 minute-il 20 entry vare maathram anuvadhikkunnu
+    const cache = CacheService.getScriptCache();
+    const count = Number(cache.get("rate_count") || 0);
+    if (count >= 20) {
+      return jsonResponse({
+        ok: false,
+        message: "Too many requests. Please try again in 1 minute."
+      });
+    }
+    cache.put("rate_count", String(count + 1), 60);
+
+    // [EN] Open active Google Sheet and get or create 'Registrations' tab
+    // [ML] Google Sheet-il 'Registrations' tab edukkunnu (illenkil puthiyathu create cheyyum)
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sheet = ss.getSheetByName("Registrations");
+    if (!sheet) {
+      sheet = ss.insertSheet("Registrations");
+      sheet.appendRow([
+        "Timestamp",
+        "Full Name",
+        "In-Game Name",
+        "Player Tag",
+        "Town Hall",
+        "WhatsApp Number",
+        "Consent"
+      ]);
+      sheet.getRange(1, 1, 1, 7).setFontWeight("bold");
+    }
+
+    // [EN] Normalize Player Tag (uppercase, ensure leading #)
+    // [ML] Player Tag uppercase aakki munpil # undennu urappakkunnu
+    const cleanTag = "#" + String(p.tag).trim().toUpperCase().replace(/^#/, "");
+
+    // [EN] Duplicate check against existing Player Tags in column D
+    // [ML] Ee Player Tag munpu register cheythittundo ennu check cheyyunnu
+    const lastRow = sheet.getLastRow();
+    if (lastRow > 1) {
+      const existingTags = sheet.getRange(2, 4, lastRow - 1, 1).getValues().flat();
+      if (existingTags.includes(cleanTag)) {
+        return jsonResponse({
+          ok: false,
+          message: "This Player Tag is already registered!"
+        });
+      }
+    }
+
+    // [EN] Append new registration row to Google Sheet
+    // [ML] Player details Google Sheet-il save cheyyunnu
+    sheet.appendRow([
+      new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+      String(p.name).trim(),
+      String(p.ign).trim(),
+      cleanTag,
+      String(p.th).trim(),
+      String(p.phone).trim(),
+      p.consent ? "Yes" : "No"
+    ]);
+
+    // [EN] Return success message and WhatsApp group link
+    // [ML] Registration success message-um WhatsApp group link-um thirichu ayakkunnu
+    return jsonResponse({
+      ok: true,
+      message: "Registration successful! Join the WhatsApp group below.",
+      group: WHATSAPP_GROUP
+    });
+
   } catch (err) {
-    console.error(err);
-    return reply(false, "Server busy. Please try again.");
-  } finally {
-    lock.releaseLock();
+    return jsonResponse({
+      ok: false,
+      message: "Server error: " + err.message
+    });
   }
 }
 
-function handle(p) {
-  if (!OPEN) return reply(false, "Registration is closed.");
-  if (p.website) return reply(false, "Rejected."); // Honeypot bot check // ബോട്ട് ട്രാപ്പ് ചെക്ക്
-
-  const cache = CacheService.getScriptCache();
-  const key = "m" + Math.floor(Date.now() / 60000);
-  const hits = Number(cache.get(key) || 0);
-  if (hits >= MAX_PER_MINUTE) return reply(false, "Too many requests. Try again in a minute.");
-  cache.put(key, String(hits + 1), 120);
-
-  const name = String(p.name || "").trim();
-  const ign = String(p.ign || "").trim();
-  const tag = String(p.tag || "").trim().toUpperCase();
-  const th = Number(p.th);
-  const phone = String(p.phone || "").trim().replace(/^(?=[6-9]\d{9}$)/, "+91"); // India 10-digit number-inu +91 // ഇന്ത്യൻ 10 അക്ക നമ്പറിന് +91
-
-  if (!name || name.length > 40 || !ign || ign.length > 30 ||
-      !/^#[0289PYLQGRJCUV]{4,12}$/.test(tag) ||
-      !(th >= 10 && th <= 19 && Math.floor(th) === th) ||
-      !/^\+\d{8,14}$/.test(phone) || p.consent !== "yes") {
-    return reply(false, "Please check your details.");
-  }
-
-  const book = SpreadsheetApp.getActiveSpreadsheet();
-  let sheet = book.getSheetByName("Registrations");
-  if (!sheet) {
-    sheet = book.insertSheet("Registrations");
-    sheet.appendRow(["Time", "Name", "In-game name", "Player tag", "TH", "WhatsApp"]); // Column headers // കോളങ്ങൾ
-    sheet.setFrozenRows(1);
-  }
-
-  const rows = sheet.getDataRange().getValues().slice(1);
-  if (rows.length >= MAX_ENTRIES) return reply(false, "Registration is full.");
-  const digits = v => String(v).replace(/\D/g, "");
-  if (rows.some(r => String(r[3]) === tag || digits(r[5]) === digits(phone))) {
-    return reply(false, "This player tag or number is already registered."); // Duplicate entry block // ഡ്യൂപ്ലിക്കേറ്റ് തടയുന്നു
-  }
-
-  // "'" = formula aayi run aakathirikkan // സ്പ്രെഡ്‌ഷീറ്റിൽ ഫോർമുലയായി റൺ ആകാതിരിക്കാൻ
-  const text = v => "'" + v;
-  sheet.appendRow([new Date(), text(name), text(ign), text(tag), th, text(phone)]);
-  return reply(true, "Registered! Watch the live stream at 7:30 PM.", WHATSAPP_GROUP);
-}
-
-function reply(ok, message, group) {
-  return ContentService.createTextOutput(JSON.stringify({ ok: ok, message: message, group: group || "" }))
+// [EN] Helper to return JSON response
+// [ML] JSON format-il output ayakkanulla helper function
+function jsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
 }
