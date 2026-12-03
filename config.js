@@ -16,7 +16,7 @@ const CONFIG = {
 
   // [EN] Full Google Apps Script Web App URL ending with /exec
   // [ML] Google Apps Script "Web app URL" (/exec-il avasanikkunna full link ivide paste cheyyuka)
-  formURL: "PASTE_FULL_DEPLOYMENT_URL_ENDING_WITH_EXEC",
+  formURL: "https://script.google.com/macros/s/AKfycby9XQaURt5d9czB7meefVFnzC8FvOcVBQLxNPS53krckNcUATmdJ5zk29SLCuhZaho3MA/exec",
 
   // [EN] Set true to open registration, false to close it
   // [ML] true aakkiyaal form open aakum, false aakkiyaal close aakum
