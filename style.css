@@ -1,0 +1,319 @@
+/* Font definitions // ഫോണ്ട് നിർവചനങ്ങൾ */
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/barlow-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:700;src:url(fonts/barlow-700.woff2) format("woff2");font-display:swap}
+
+/* Clash of Clans War & Gold theme // ക്ലാഷ് ഓഫ് ക്ലാൻസ് ഗോൾഡ് & വാർ തീം */
+:root{
+  --bg:#0a0907;
+  --panel:#15120c;
+  --coc-stone:#1d1810;
+  --coc-dark:#0e0c08;
+  --line:rgba(255,215,58,.38);        /* CoC gold frame border // CoC ഗോൾഡ് ബോർഡർ */
+  --line-strong:rgba(255,215,58,.68);
+  --line-soft:rgba(255,215,58,.18);
+  --gold:#ffe429;                    /* Bright CoC manja-gold // തിളക്കമുള്ള CoC മഞ്ഞ-ഗോൾഡ് */
+  --gold-bright:#fff488;
+  --deep:#b8860b;
+  --bronze:#6b4400;
+  --text:#f6f0e2;
+  --dim:#b8ad96;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+
+/* Background & embers // പശ്ചാത്തലവും തീപ്പൊരികളും */
+body{background:radial-gradient(ellipse at 50% 0,#2d2109 0,var(--bg) 62%) var(--bg);color:var(--text);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:hidden}
+#embers{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* Navigation bar // നാവിഗേഷൻ ബാർ */
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:rgba(12,10,7,.94);border-bottom:2px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.55)}
+.brand{display:flex;align-items:center;gap:8px;font:22px Anton,Impact,sans-serif;color:var(--gold);text-decoration:none;text-shadow:0 2px 0 #4d2800}
+.brand img{width:36px;height:36px}
+.links{display:flex;gap:20px}.links a{color:var(--text);text-decoration:none;transition:color .15s}.links a:hover{color:var(--gold)}
+
+/* Header & CoC gold typography // ഹെഡറും CoC ഗോൾഡ് തലക്കെട്ടും */
+header,main,footer{position:relative;z-index:1;max-width:980px;margin:auto;padding:0 16px}
+header{text-align:center;padding-top:28px;padding-bottom:40px}
+.kicker{color:var(--gold);letter-spacing:.35em;text-transform:uppercase;font-weight:700;font-size:13px;text-shadow:0 1px 6px rgba(255,228,41,.3)}
+.logo{width:min(340px,78vw);margin:8px auto;perspective:800px;position:relative}
+.logo::before{content:"";position:absolute;inset:12%;border-radius:50%;background:var(--deep);filter:blur(60px);opacity:.55;animation:pulse 3s ease-in-out infinite}
+.logo img{position:relative;width:100%;height:auto;animation:drop 1s cubic-bezier(.2,1.5,.4,1) both,float 5s ease-in-out 1s infinite;transition:transform .2s}
+
+h1{
+  font:clamp(40px,10vw,86px)/1.05 Anton,Impact,sans-serif;
+  text-transform:uppercase;
+  color:var(--gold);
+  -webkit-text-stroke:1.5px #8a4b00;
+  text-shadow:0 4px 0 #3b1c00,0 0 22px rgba(255,228,41,.35);
+}
+
+.season{
+  display:inline-block;
+  background:linear-gradient(180deg,#fff066 0%,var(--gold) 55%,#e0b400 100%);
+  color:#140c02;
+  font:28px Anton,Impact,sans-serif;
+  padding:2px 22px;
+  margin:8px 0;
+  text-transform:uppercase;
+  border:1.5px solid #8a4b00;
+  border-radius:4px;
+  box-shadow:0 3px 0 #4d2600,0 6px 16px rgba(255,228,41,.28);
+}
+
+.powered,.note,footer{color:var(--dim);font-size:14px}
+
+/* Countdown timers // കൗണ്ട്ഡൗൺ */
+.countdown{display:flex;justify-content:center;gap:10px;margin:22px 0;font:24px Anton,Impact,sans-serif;color:var(--gold)}
+.countdown span{background:linear-gradient(180deg,#1d180e 0%,var(--panel) 100%);border:1.5px solid var(--line);border-radius:8px;padding:8px;min-width:68px;box-shadow:inset 0 1px 0 rgba(255,244,136,.18),0 3px 0 #3b2404;text-shadow:0 2px 0 #422100}
+.countdown small{display:block;font:12px Barlow,sans-serif;color:var(--dim)}
+
+/* Buttons // ബട്ടണുകൾ */
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(180deg,#fff066 0%,var(--gold) 58%,#dca900 100%);color:#140c02;font:700 17px Barlow,sans-serif;text-transform:uppercase;text-decoration:none;text-align:center;padding:13px 28px;border:2px solid var(--line-strong);border-radius:6px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 0 #592e00;transition:transform .16s,box-shadow .16s}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:30px;left:-60px;background:rgba(255,255,255,.65);transform:skewX(-20deg);animation:sweep 3.5s infinite}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 5px 0 #592e00,0 0 16px rgba(255,228,41,.28)}.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:rgba(21,18,12,.65);color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,228,41,.15)}.btn.ghost::after{display:none}
+.btn.small{padding:6px 14px;font-size:14px}.btn.wa{background:linear-gradient(180deg,#44e87e 0%,#25d366 100%);border-color:#25d366;color:#07190d;box-shadow:0 3px 0 #115e2e}
+.btn.off{opacity:.45;cursor:default}
+
+/* Sections, headings & CoC war cards // സെക്ഷനുകളും CoC വാർ കാർഡുകളും */
+section{padding:44px 0}
+h2{font:clamp(28px,6vw,40px) Anton,Impact,sans-serif;text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:22px;letter-spacing:.03em;text-shadow:0 3px 0 #452200,0 0 18px rgba(255,228,41,.22)}
+.facts,.steps{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+.facts div,.steps li,.panel,details{background:linear-gradient(180deg,#1b160d 0%,var(--panel) 100%);border:1.5px solid var(--line);border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,244,136,.12),0 4px 12px rgba(0,0,0,.45)}
+.facts div{padding:14px;text-align:center;border-top:3.5px solid var(--gold)}
+.facts span{display:block;color:var(--gold);font-size:13px;text-transform:uppercase;font-weight:700}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding:18px;color:var(--dim)}
+.steps li::before{content:counter(s);display:block;font:40px Anton,Impact,sans-serif;color:var(--gold);text-shadow:0 2px 0 #452200}
+.steps b{display:block;color:var(--text);font-size:18px}
+
+/* Rewards box // സമ്മാന ബോക്സ് */
+.prize{text-align:center}
+.prize p{font:clamp(22px,5vw,34px)/1.4 Anton,Impact,sans-serif;border:2px solid var(--line-strong);border-radius:14px;padding:28px 16px;animation:glow 3s ease-in-out infinite;background:radial-gradient(circle at 50% 0,rgba(255,228,41,.14),transparent 70%),var(--panel);text-shadow:0 2px 0 #3d2002}
+.prize em{color:var(--gold);font-style:normal}
+
+/* CoC War Battle Bracket // ക്ലാഷ് ഓഫ് ക്ലാൻസ് വാർ ബ്രാക്കറ്റ് ചാർട്ട് */
+.note{text-align:center;margin:10px 0}
+.tree{
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+  padding:14px 12px 18px;
+  background:radial-gradient(circle at 50% 25%,rgba(255,228,41,.07),transparent 72%),rgba(14,11,7,.75);
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  box-shadow:inset 0 0 28px rgba(0,0,0,.65);
+}
+.round{
+  flex:1 0 158px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-around;
+  gap:12px;
+  position:relative;
+}
+.round h3{
+  font:15px Anton,Impact,sans-serif;
+  letter-spacing:.06em;
+  color:#160e02;
+  background:linear-gradient(180deg,#fff066 0%,var(--gold) 65%,#d8a400 100%);
+  border:1.5px solid #8a4b00;
+  border-radius:6px;
+  padding:4px 8px;
+  text-align:center;
+  text-transform:uppercase;
+  box-shadow:0 2px 0 #4a2400,0 4px 10px rgba(255,228,41,.18);
+}
+.match{
+  position:relative;
+  background:linear-gradient(180deg,#201a0f 0%,var(--coc-dark) 100%);
+  border:1.5px solid var(--line);
+  border-left:4px solid var(--gold);
+  border-radius:8px;
+  box-shadow:inset 0 1px 0 rgba(255,244,136,.14),0 4px 10px rgba(0,0,0,.55);
+  overflow:hidden;
+}
+.match p{
+  padding:7px 11px;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:.02em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  transition:background .15s,color .15s;
+}
+.match p+p{
+  border-top:1px solid var(--line-soft);
+}
+.match .tbd{
+  color:var(--dim);
+  font-style:italic;
+  font-weight:400;
+}
+.match .win{
+  color:var(--gold-bright);
+  font-weight:700;
+  background:linear-gradient(90deg,rgba(255,228,41,.22),rgba(255,228,41,.04));
+  text-shadow:0 0 10px rgba(255,228,41,.35);
+}
+/* Special Champion trophy highlight on last column // ചാമ്പ്യൻ കാർഡിന് പ്രത്യേക ഗോൾഡ് തിളക്കം */
+.round:last-child .match{
+  border-color:var(--gold);
+  border-left-width:5px;
+  box-shadow:0 0 20px rgba(255,228,41,.26),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.round:last-child .match p{
+  padding:10px 12px;
+  font-size:15px;
+  text-align:center;
+}
+
+/* Registration form // രജിസ്ട്രേഷൻ ഫോം */
+.panel{max-width:520px;margin:auto;padding:22px}
+form{display:grid;gap:14px}
+label{display:grid;gap:5px;font-weight:600}
+input,select{width:100%;font:16px Barlow,sans-serif;background:#0a0907;color:var(--text);border:1.5px solid var(--line);border-radius:6px;padding:11px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:20px;height:20px;flex:none;accent-color:var(--gold)}
+a{color:var(--gold)}
+.trap{position:absolute;left:-9999px}
+#msg{text-align:center;font-weight:700}#msg.bad{color:#ff7b6b}#msg.good{color:#6fe08f}
+
+/* Tournament selector & interactive bracket controls // ടൂർണമെന്റ് സെലക്ടറും ബ്രാക്കറ്റ് കൺട്രോളുകളും */
+.bracket-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:14px;
+  padding:12px 14px;
+  background:linear-gradient(180deg,#1e180e 0%,var(--panel) 100%);
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  box-shadow:inset 0 1px 0 rgba(255,244,136,.14);
+}
+.bracket-bar label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+  color:var(--gold);
+  font-size:14px;
+}
+.bracket-bar select{
+  width:auto;
+  min-width:210px;
+  padding:7px 12px;
+  font-size:14px;
+}
+.bracket-tools{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+.btn.mini{
+  padding:6px 12px;
+  font-size:13px;
+}
+.match p.pickable{
+  cursor:pointer;
+}
+.match p.pickable:hover{
+  background:rgba(255,228,41,.18);
+  color:var(--gold-bright);
+}
+.admin-editor{
+  margin-top:16px;
+  padding:16px;
+  background:linear-gradient(180deg,#1b160d 0%,var(--panel) 100%);
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  display:grid;
+  gap:12px;
+}
+.admin-editor-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:8px;
+}
+.admin-editor input{
+  padding:7px 10px;
+  font-size:14px;
+}
+.admin-editor textarea{
+  width:100%;
+  min-height:110px;
+  background:#0a0907;
+  color:var(--text);
+  border:1.5px solid var(--line);
+  border-radius:6px;
+  padding:10px;
+  font:13px/1.4 monospace;
+}
+
+/* Rules & footer // റൂൾസും ഫൂട്ടറും */
+details{margin-bottom:10px;padding:0 16px}
+summary{cursor:pointer;padding:15px 0;font-weight:700;font-size:17px;color:var(--gold)}
+details ol{padding:0 0 14px 22px}details li{margin-bottom:10px;color:var(--dim)}details li b{display:block;color:var(--text)}
+footer{text-align:center;padding-top:24px;padding-bottom:32px;border-top:1.5px solid var(--line)}
+
+/* Clean full-screen roaming dragons without box glow or edge blend // അരികുകൾ ബ്ലെൻഡ് ചെയ്യാതെ വ്യക്തമായി നിൽക്കുന്ന ഡ്രാഗണുകൾ */
+.dragon-flyer{
+  position:fixed;
+  top:0;
+  left:0;
+  width:clamp(125px,20vw,185px);
+  z-index:9998;
+  pointer-events:auto;
+  cursor:pointer;
+  will-change:transform;
+}
+
+.dragon-flyer canvas{
+  width:100%;
+  height:auto;
+  display:block;
+}
+
+/* Full-screen Electric Shock & Fire FX canvas // സ്ക്രീൻ മുഴുവൻ ഷോക്കും തീയും കാണാനുള്ള ലെയർ */
+#fx-overlay{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:9999;
+}
+
+/* Screen shake effect for Thunder & Fire // മിന്നലും തീയും അടിക്കുമ്പോൾ പേജ് കുലുങ്ങാൻ */
+body.fx-shake{
+  animation:fxShake .28s ease-out;
+}
+
+@keyframes fxShake{
+  0%,100%{transform:translate3d(0,0,0)}
+  20%{transform:translate3d(-6px,3px,0)}
+  40%{transform:translate3d(6px,-3px,0)}
+  60%{transform:translate3d(-4px,-2px,0)}
+  80%{transform:translate3d(4px,2px,0)}
+}
+
+/* Animations & responsive rules // ആനിമേഷനുകളും റെസ്പോൺസീവ് റൂളുകളും */
+.js .reveal{opacity:0;transform:translateY(40px);transition:.7s}
+.js .reveal.in{opacity:1;transform:none}
+@keyframes drop{from{opacity:0;transform:scale(2.2)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes pulse{50%{opacity:.25}}
+@keyframes sweep{0%,60%{left:-60px}100%{left:130%}}
+@keyframes glow{50%{box-shadow:0 0 34px rgba(255,228,41,.42)}}
+@media(max-width:720px){.facts,.steps{grid-template-columns:1fr 1fr}.links{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#embers,.dragon-flyer,#fx-overlay{display:none}.js .reveal{opacity:1;transform:none}}

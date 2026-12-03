@@ -1,0 +1,49 @@
+MLYS WEBSITE - ADMIN GUIDE
+(Laptop-il cheyyunnathaanu eluppam)
+
+FOLDER-IL ENTHOKKE
+  config.js      -> links, date, registration ON/OFF   (EDIT)
+  bracket.js     -> players, winners                    (EDIT)
+  rules.js       -> rules                               (EDIT)
+  google-script/ -> registration back end (Google-il paste cheyyan)
+  index.html, style.css, app.js, images/, fonts/  -> thodenda
+
+STEP 1: REGISTRATION (Google Sheet)
+ 1. sheets.google.com -> puthiya blank sheet -> peru "MLYS Registrations"
+ 2. Menu: Extensions > Apps Script
+ 3. Avide ullathu delete cheythu google-script/Code.gs muzhuvan paste cheyyuka
+ 4. WHATSAPP_GROUP = "" -nte ullil group link idu. Save.
+ 5. Deploy > New deployment > gear icon > Web app
+      Execute as:      Me
+      Who has access:  Anyone
+ 6. Deploy > Authorize access > ningalude account > Allow
+    ("Google hasn't verified this app" vannaal: Advanced > Go to project.
+     Ithu ningal thanne paste cheytha script aanu.)
+ 7. "Web app URL" (/exec il avasanikkunnathu) copy cheythu
+    config.js -> formURL -il idu
+ PINNEEDU Code.gs maattiyaal: Deploy > Manage deployments > pencil >
+ Version: New version > Deploy. Illenkil maattam varilla.
+
+STEP 2: GITHUB-IL HOST
+ 1. github.com account -> New repository -> peru "mlys" -> Public
+ 2. "uploading an existing file" click cheyyuka
+ 3. Ee folder-NTE ULLILE files-um images, fonts folders-um drag cheyyuka
+    (google-script folder VENDA)  -> Commit changes
+ 4. Settings > Pages > Branch: main, / (root) > Save
+ 5. Kurachu minute kazhinju link:  https://YOURNAME.github.io/mlys/
+
+STEP 3: TEST
+ Website-il oru test registration cheyyuka. Sheet-il row vannaal OK.
+ WhatsApp button varunnundo nokkuka. Pinne test row delete cheyyuka.
+
+MAATTANGAL
+ GitHub-il file thurakkuka > pencil icon > edit > Commit changes.
+ 1-2 minute kazhinju website refresh cheyyuka.
+
+SECURITY (nirbandham)
+ * Google Sheet aarkkum share cheyyaruth (admin-maarkku maathram)
+ * Google, GitHub account-il 2-Step Verification ON
+ * WhatsApp link config.js-il idaruth, Code.gs-il maathram
+ * WhatsApp group-il "Approve new members" ON
+ * Fake entries varaam: Sheet nokki delete cheyyuka
+ * Tournament kazhinjaal registration data delete cheyyuka

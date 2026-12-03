@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Content Security Policy (allow local video) // സുരക്ഷാ നയം (ലോക്കൽ വീഡിയോ അനുവദിക്കുന്നു) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; object-src 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>MLYS Elite Series — Season 1 | Clash of Clans</title>
+<meta name="description" content="16-player 1v1 Clash of Clans knockout. Live on Punnakkadan Gaming. Register now.">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Background embers canvas // പശ്ചാത്തലത്തിലെ തീപ്പൊരി ക്യാൻവാസ് -->
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<!-- Electro Dragon flyer (touch for electric shock) // ഇലക്ട്രോ ഡ്രാഗൺ (തൊട്ടാൽ ഇലക്ട്രിക് ഷോക്ക്) -->
+<div id="electro-flyer" class="dragon-flyer" aria-hidden="true">
+  <video id="electro-src" src="electro-dragon.mp4" autoplay loop muted playsinline hidden></video>
+  <canvas id="electro-canvas"></canvas>
+</div>
+
+<!-- Fire Dragon flyer (touch for fire blast) // ഫയർ ഡ്രാഗൺ (തൊട്ടാൽ തീജ്വാല എഫക്ട്) -->
+<div id="fire-flyer" class="dragon-flyer" aria-hidden="true">
+  <video id="fire-src" src="fire-dragon.mp4" autoplay loop muted playsinline hidden></video>
+  <canvas id="fire-canvas"></canvas>
+</div>
+
+<!-- Full-screen Fire & Electric FX canvas // പേജ് മുഴുവൻ തീയും മിന്നലും വരയ്ക്കാനുള്ള ക്യാൻവാസ് -->
+<canvas id="fx-overlay" aria-hidden="true"></canvas>
+
+<!-- Top navigation bar // മുകളിലത്തെ നാവിഗേഷൻ ബാർ -->
+<nav>
+  <a class="brand" href="#top"><img src="images/icon.png" alt="">MLYS</a>
+  <div class="links"><a href="#join">How to Join</a><a href="#bracket">Bracket</a><a href="#rules">Rules</a></div>
+  <a class="btn small" href="#register">Register</a>
+</nav>
+
+<!-- Hero header // ഹീറോ ഹെഡർ -->
+<header id="top">
+  <p class="kicker">Malayalees presents</p>
+  <div class="logo"><img src="images/logo.png" alt="MLYS elephant shield logo" width="720" height="720"></div>
+  <h1>MLYS Elite Series</h1>
+  <p class="season">Season 1</p>
+  <p class="powered">Powered by Aanapara Brothers Gaming Community</p>
+  <div id="countdown" class="countdown">Date coming soon</div>
+  <div class="actions">
+    <a class="btn" href="#register">Register Now</a>
+    <a class="btn ghost" data-link="liveLink">Watch Live</a>
+  </div>
+</header>
+
+<main>
+<!-- Quick tournament facts // ടൂർണമെന്റ് വിവരങ്ങൾ -->
+<section class="facts reveal">
+  <div><span>Format</span><b>16-Player 1v1 Knockout</b></div>
+  <div><span>Live Stream</span><b>7:30 PM IST</b></div>
+  <div><span>Match Kickoff</span><b>8:00 PM Sharp</b></div>
+  <div><span>Town Hall</span><b>TH10 – TH19</b></div>
+</section>
+
+<!-- How to join steps // എങ്ങനെ പങ്കെടുക്കാം -->
+<section id="join" class="reveal">
+  <h2>How to Join</h2>
+  <ol class="steps">
+    <li><b>Register</b> Fill the form on this page.</li>
+    <li><b>Watch live at 7:30</b> Punnakkadan Gaming on YouTube.</li>
+    <li><b>Join the clan</b> Use the Clan ID shown on stream. First 16 get a slot.</li>
+    <li><b>Battle at 8:00</b> Reply within 5 minutes when called.</li>
+  </ol>
+</section>
+
+<!-- Champion rewards // വിജയിക്കുള്ള സമ്മാനങ്ങൾ -->
+<section class="prize reveal">
+  <h2>Champion Rewards</h2>
+  <p>Clash of Clans <em>Gold Pass</em><br>+ Official Champion Certificate</p>
+</section>
+
+<!-- Tournament bracket // ബ്രാക്കറ്റ് വിഭാഗം -->
+<section id="bracket" class="reveal">
+  <h2>Battle Bracket</h2>
+  <p class="note">Swipe sideways to see all rounds. Refresh the page for new results.</p>
+  <div id="tree" class="tree"></div>
+</section>
+
+<!-- Player registration form // രജിസ്ട്രേഷൻ ഫോം -->
+<section id="register" class="reveal">
+  <h2>Register</h2>
+  <p id="closed" class="panel" hidden>Registration is closed.</p>
+  <form id="form" class="panel" novalidate>
+    <label>Your name<input name="name" required maxlength="40" autocomplete="name"></label>
+    <label>In-game name<input name="ign" required maxlength="30" autocomplete="off"></label>
+    <label>Player tag<input name="tag" required maxlength="13" placeholder="#2PP0LYQ" autocomplete="off" autocapitalize="characters"></label>
+    <label>Town Hall<select name="th" required><option value="">Select</option></select></label>
+    <label>WhatsApp number<input name="phone" type="tel" required maxlength="16" placeholder="9876543210" autocomplete="tel"></label>
+    <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="check"><input type="checkbox" name="consent" value="yes" required><span>I accept the <a href="#rules">rules</a> and allow the organizers to use these details for this tournament only.</span></label>
+    <button class="btn" type="submit">Submit Registration</button>
+    <p id="msg" role="status"></p>
+    <a id="group" class="btn wa" hidden target="_blank" rel="noopener noreferrer">Join WhatsApp Group</a>
+    <p class="note">We never ask for your password, OTP or any payment.</p>
+  </form>
+</section>
+
+<!-- Official tournament rules // ഔദ്യോഗിക നിയമങ്ങൾ -->
+<section id="rules" class="reveal">
+  <h2>Official Rules</h2>
+  <div id="rulelist"></div>
+</section>
+
+<!-- Social links // സോഷ്യൽ ലിങ്കുകൾ -->
+<section class="follow reveal">
+  <h2>Follow Us</h2>
+  <div class="actions">
+    <a class="btn ghost" data-link="youtube">YouTube</a>
+    <a class="btn ghost" data-link="instagram">Instagram</a>
+    <a class="btn ghost" href="#register">WhatsApp Group</a>
+  </div>
+  <p class="note">The tournament WhatsApp group link appears after you register.</p>
+</section>
+</main>
+
+<!-- Footer // ഫൂട്ടർ -->
+<footer>
+  <p>Organized by Malayalees Clash of Clans Team · Powered by Aanapara Brothers Gaming Community</p>
+  <p>Not affiliated with, endorsed, sponsored or approved by Supercell.</p>
+</footer>
+
+<!-- Scripts // സ്ക്രിപ്റ്റ് ഫയലുകൾ -->
+<script src="config.js"></script>
+<script src="rules.js"></script>
+<script src="bracket.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
